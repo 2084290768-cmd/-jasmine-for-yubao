@@ -1,0 +1,199 @@
+:root {
+  color-scheme: light;
+  --ink: #563849;
+  --muted: #765365;
+  --accent: #a93f60;
+  --cream: #fff9eb;
+  --pink: #f6d2d5;
+  --edge: #6c4658;
+  --shadow: #dba79e;
+  --heart-shape: polygon(0 18%, 12% 18%, 12% 6%, 36% 6%, 36% 18%, 64% 18%, 64% 6%, 88% 6%, 88% 18%, 100% 18%, 100% 50%, 88% 50%, 88% 64%, 75% 64%, 75% 77%, 63% 77%, 63% 89%, 37% 89%, 37% 77%, 25% 77%, 25% 64%, 12% 64%, 12% 50%, 0 50%);
+  font-family: system-ui, "Microsoft YaHei", "PingFang SC", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background: radial-gradient(circle, #e2b8a8 1px, transparent 1.4px) 0 0 / 16px 16px, #fff4e5;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible {
+  outline: 3px dashed #6a2884;
+  outline-offset: 4px;
+}
+
+.page { width: min(100% - 2rem, 54rem); margin-inline: auto; padding: 1.5rem 0 2rem; }
+.topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; }
+.brand { display: flex; align-items: center; gap: .65rem; margin: 0; font-size: .95rem; font-weight: 750; }
+.pixel-heart {
+  display: inline-block;
+  width: 1.35rem;
+  aspect-ratio: 1;
+  background: #ca4d70;
+  clip-path: var(--heart-shape);
+}
+.control {
+  min-height: 44px;
+  padding: .4rem .85rem;
+  border: 2px solid var(--edge);
+  background: var(--cream);
+  box-shadow: 3px 3px var(--shadow);
+  font-weight: 700;
+}
+.control:hover, .control[aria-pressed="true"] { background: var(--pink); }
+.control:active { transform: translate(2px, 2px); box-shadow: 1px 1px var(--shadow); }
+.status { margin: .65rem 0 0; color: #8e3d56; font-size: .875rem; }
+.status:empty { margin: 0; }
+.top-status { text-align: right; }
+
+.intro { margin: 2rem auto 1.25rem; text-align: center; }
+.day-count {
+  margin: 0;
+  color: var(--accent);
+  font-size: clamp(1rem, 3.6vw, 1.3rem);
+  font-weight: 750;
+  letter-spacing: .04em;
+  font-variant-numeric: tabular-nums;
+}
+h1 {
+  margin: .25rem 0 .75rem;
+  font-size: clamp(1.65rem, 6.8vw, 3.4rem);
+  line-height: 1.2;
+  letter-spacing: .03em;
+  text-shadow: 3px 3px #f3c4ba;
+}
+.wish {
+  display: inline-block;
+  margin: 0;
+  padding: .3rem .75rem;
+  border: 2px solid #9a674e;
+  background: #ffedb2;
+  font-weight: 700;
+}
+
+/* 房间背景和五个按钮共用同一套百分比坐标。 */
+.room {
+  border: 4px solid var(--edge);
+  box-shadow: 5px 5px var(--shadow), 8px 8px #f0d1ba;
+  background: var(--cream);
+  animation: arrival .45s ease-out both;
+}
+.room-bar {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  min-height: 2rem;
+  padding: .15rem .7rem;
+  border-bottom: 3px solid var(--edge);
+  background: var(--pink);
+  font-size: .875rem;
+  font-weight: 750;
+}
+.room-bar i { width: .55rem; height: .55rem; border: 1px solid var(--edge); background: #f39aa9; }
+.room-bar i:nth-child(2) { background: #ffdb88; }
+.room-bar i:nth-child(3) { background: #a7d9e2; }
+.room-bar span { margin-inline-start: .35rem; }
+.scene { position: relative; aspect-ratio: 640 / 310; }
+.room-art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.item {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: max(44px, var(--size));
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  transform: translate(-50%, -50%);
+}
+.item svg { display: block; width: 100%; height: auto; transition: transform .15s ease; }
+.item:hover svg { transform: translateY(-4px); }
+.item:active svg { transform: translateY(2px) scale(.96); }
+.item span {
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 50%;
+  width: max-content;
+  max-width: calc(100% + 1.2rem);
+  padding: .08rem .38rem;
+  border: 2px solid var(--edge);
+  background: var(--cream);
+  box-shadow: 2px 2px #a76e73;
+  transform: translateX(-50%);
+  font-size: .875rem;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+.item:is(:hover, :focus-visible) span { background: #ffecb0; }
+.photo { --x: 22%; --y: 27%; --size: 14%; }
+.calendar { --x: 74%; --y: 26%; --size: 13%; }
+.record { --x: 23%; --y: 65%; --size: 21%; }
+.desk { --x: 75%; --y: 65%; --size: 24%; }
+.heart { --x: 49.6%; --y: 75%; --size: 9%; }
+.hint { margin: 1.35rem 0 0; color: var(--muted); text-align: center; }
+
+/* 原生 dialog 管理模态焦点，铺满视口的透明区域可点击关闭。 */
+dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 1rem;
+  border: 0;
+  overflow: auto;
+  background: transparent;
+  color: inherit;
+}
+dialog[open] { display: grid; place-items: safe center; }
+dialog::backdrop { background: #3d2339a6; }
+.letter {
+  position: relative;
+  width: min(100%, 29rem);
+  padding: clamp(1rem, 5vw, 2rem);
+  border: 4px solid var(--edge);
+  background: var(--cream);
+  box-shadow: inset 0 0 0 4px #f6d2d5, 5px 5px #a75f77;
+  overflow-wrap: anywhere;
+}
+.letter h2 { margin: 0 0 .7rem; color: var(--accent); }
+.memory-days { margin: 0; font-weight: 750; }
+.memory-body { margin: .7rem 0 1rem; line-height: 1.7; white-space: pre-line; }
+figure { margin: 0 0 1rem; border: 2px solid var(--edge); background: #e3eef0; }
+figure img { display: block; width: 100%; max-height: 40vh; object-fit: contain; }
+.photo-placeholder { display: grid; place-content: center; min-height: 7rem; text-align: center; font-weight: 700; }
+.close { margin-top: .35rem; background: var(--pink); }
+.close:hover { background: #ffecb0; }
+#memory-music { margin-bottom: .7rem; }
+.rain { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+.rain .pixel-heart {
+  position: absolute;
+  top: -2rem;
+  left: var(--left);
+  width: var(--size);
+  background: var(--color);
+  animation: fall var(--speed) var(--delay) linear infinite;
+}
+@keyframes arrival {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fall {
+  to { transform: translate(2rem, calc(100vh + 4rem)) rotate(1turn); }
+}
+
+@media (max-width: 38rem) {
+  .intro { margin-top: 1.6rem; }
+  .scene { aspect-ratio: 1.43; }
+  .item span { font-size: .8125rem; padding-inline: .22rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .room { animation: none; }
+  .item svg { transition: none; }
+  .rain { display: none; }
+}

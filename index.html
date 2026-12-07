@@ -3,140 +3,72 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fff4e5">
-  <title>我们的 100 天小屋</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23cb536d' d='M2 3h4v2h4V3h4v2h2v5h-2v2h-2v2h-2v2H6v-2H4v-2H2v-2H0V5h2z'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#d8e8df">
+  <title>我们的茉莉花海</title>
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="./style.css">
   <script defer src="./config.js"></script>
   <script defer src="./script.js"></script>
 </head>
 <body>
-  <main class="page">
-    <div class="topbar">
-      <p class="brand"><span class="pixel-heart" aria-hidden="true"></span> <span>我们的纪念日</span></p>
-      <button class="control" id="music-top" type="button" aria-pressed="false">♫ <span>音乐已关闭</span></button>
-    </div>
-    <p class="status top-status" id="music-status" role="status"></p>
-
-    <header class="intro">
-      <p class="day-count" id="day-count"></p>
-      <h1 id="page-title">我们的 100 天小屋</h1>
-      <p class="wish" id="anniversary" hidden></p>
+  <main class="garden" id="garden" data-theme="day">
+    <canvas id="landscape" aria-hidden="true"></canvas>
+    <header class="topbar">
+      <button class="pill" id="theme" aria-pressed="false" type="button">
+        <span id="theme-icon" aria-hidden="true">☼</span>
+        <span id="theme-text">白昼</span>
+      </button>
+      <button class="pill" id="music" aria-pressed="false" type="button">♫ <span id="music-text">音乐关闭</span></button>
     </header>
-
-    <section class="room" aria-label="可以探索的纪念日小屋" aria-describedby="room-hint">
-      <div class="room-bar" aria-hidden="true"><i></i><i></i><i></i><span>纪念日小屋</span></div>
-      <div class="scene">
-        <svg class="room-art" viewBox="0 0 640 310" preserveAspectRatio="none" aria-hidden="true" shape-rendering="crispEdges">
-          <defs>
-            <pattern id="wallpaper" width="32" height="33" patternUnits="userSpaceOnUse">
-              <path fill="#f7d9ca" d="M0 0h32v33H0z"/><path fill="#fae1d3" d="M1 0h14v33H1z"/>
-              <path fill="#f0bfb7" d="M23 13h2v2h-2zM25 15h2v2h-2zM23 17h2v2h-2zM21 15h2v2h-2z"/>
-            </pattern>
-            <symbol id="sprite-photo" viewBox="0 0 88 70">
-              <path fill="#bd8277" d="M7 8h81v62H7z"/>
-              <path fill="#684151" d="M0 0h83v64H0z"/><path fill="#c47d58" d="M4 4h75v56H4z"/>
-              <path fill="#efb475" d="M4 4h75v5H9v51H4z"/>
-              <path fill="#fff0cb" d="M10 10h63v44H10z"/><path fill="#9ed4e0" d="M15 15h53v34H15z"/>
-              <path fill="#fff3b3" d="M52 19h10v9H52z"/><path fill="#7f9b89" d="M15 41h8v-6h8v-7h8v7h8v6h9v-5h8v-5h4v18H15z"/>
-              <path fill="#ee91a3" d="M28 39h5v-3h5v3h5v7h-5v3h-5v-3h-5z"/>
-            </symbol>
-            <symbol id="sprite-calendar" viewBox="0 0 82 76">
-              <path fill="#c38c83" d="M7 11h75v65H7z"/><path fill="#684151" d="M0 6h77v64H0z"/>
-              <path fill="#fff5df" d="M4 10h69v56H4z"/><path fill="#e88998" d="M4 10h69v15H4z"/>
-              <path fill="#694351" d="M15 0h7v16h-7zM55 0h7v16h-7z"/>
-              <path fill="none" stroke="#cb536d" stroke-width="3" d="M17 39l5-4v20m-5 0h11m7-20h10v20H35zm17 0h10v20H52z"/>
-              <path fill="#f4d4c4" d="M8 60h61v3H8z"/>
-            </symbol>
-            <symbol id="sprite-record" viewBox="0 0 134 96">
-              <path fill="#c88978" d="M8 11h126v85H8z"/><path fill="#65404d" d="M0 0h128v93H0z"/>
-              <path fill="#ed9fa7" d="M4 4h120v51H4z"/><path fill="#f9bdba" d="M8 8h112v7H8z"/>
-              <path fill="#784457" d="M4 55h120v4H4z"/><path fill="#af6576" d="M4 59h120v29H4z"/>
-              <path fill="#784457" d="M10 66h24v14H10zM94 66h24v14H94z"/><path fill="#f7cca5" d="M59 68h10v10H59z"/>
-              <path fill="#493748" d="M32 12h37v4h10v7h7v16h-7v8H69v4H32v-4H22v-8h-7V23h7v-7h10z"/>
-              <path fill="#78506a" d="M30 23h16v4H30zM23 29h7v9h-7zM62 36h14v4H62z"/>
-              <path fill="#f5bd76" d="M45 25h14v13H45z"/><path fill="#6d4253" d="M50 29h5v5h-5z"/>
-              <path fill="#fff0cb" d="M107 15h7v16h-9v7H83v-6h17v-7h7z"/>
-            </symbol>
-            <symbol id="sprite-desk" viewBox="0 0 154 119">
-              <path fill="#c48c77" d="M11 113h143v6H11z"/>
-              <path fill="#744a4f" d="M13 54h14v63H13zM123 54h15v63h-15zM0 44h150v15H0zM16 59h117v22H16z"/>
-              <path fill="#c48360" d="M17 63h112v14H17zM17 81h6v32h-6zM127 81h7v32h-7z"/>
-              <path fill="#f6bd82" d="M4 48h142v7H4z"/><path fill="#ffe0a2" d="M70 66h13v6H70z"/>
-              <path fill="#795064" d="M11 33h45v11H11zM17 22h43v11H17z"/><path fill="#f7cd8b" d="M15 36h37v4H15z"/><path fill="#9bc3b1" d="M21 25h35v4H21z"/>
-              <path fill="#744a4f" d="M111 22h8v18h13v4h-34v-4h13zM101 0h27v5h6v13h5v6H91v-6h5V5h5z"/>
-              <path fill="#ffdc89" d="M103 4h23v5h4v9h5v2H95v-2h5V9h3z"/><path fill="#fff1b4" d="M106 5h5v13h-5z"/>
-            </symbol>
-            <symbol id="sprite-heart" viewBox="0 0 58 52">
-              <path fill="#693e51" d="M5 0h17v5h14V0h17v5h5v24h-5v6h-6v6h-7v6h-6v5H24v-5h-6v-6h-7v-6H5v-6H0V5h5z"/>
-              <path fill="#ed839a" d="M6 5h13v5h20V5h13v5h2v17h-5v6h-6v6h-7v6h-6v3h-2v-3h-6v-6h-7v-6H9v-6H4V10h2z"/>
-              <path fill="#ffbdc5" d="M9 10h11v5h-6v8H9z"/><path fill="#cb536d" d="M46 22h8v5h-5v6h-6v6h-7v6h-6v3h-2v-7h6v-6h6v-6h6z"/>
-            </symbol>
-          </defs>
-          <path fill="url(#wallpaper)" d="M0 0h640v184H0z"/>
-          <path fill="#e4ac9b" d="M0 164h640v20H0z"/><path fill="#fff1d7" d="M0 167h640v6H0z"/><path fill="#9b625d" d="M0 181h640v4H0z"/>
-          <path fill="#eab48d" d="M0 185h640v125H0z"/>
-          <path fill="#f4c49b" d="M0 190h640v19H0zM0 234h640v31H0zM0 303h640v7H0z"/>
-          <path stroke="#cf947d" stroke-width="2" d="M0 210h640M0 234h640M0 265h640M0 302h640M70 185l-28 25m111-25-19 25m93-25-10 25m190-25 9 25m63-25 20 25m66-25 29 25M97 210l-19 24m118-24-13 24m265-24 12 24m91-24 20 24M46 234l-30 31m122-31-27 31m386-31 24 31m74-31 28 31m-548 0-33 37m105-37-23 37m408-37 26 37m48-37 34 37"/>
-          <path fill="#f9d6ad" d="M20 225h28v2H20zM155 251h32v2h-32zM564 251h23v2h-23zM155 290h33v2h-33zM463 283h44v2h-44zM569 294h21v2h-21z"/>
-          <!-- 窗景、小地毯和两侧装饰 -->
-          <path fill="#c28f82" d="M256 27h136v132H256z"/>
-          <path fill="#784b56" d="M249 20h139v132H249z"/><path fill="#fff0cc" d="M253 24h131v124H253z"/>
-          <path fill="#a7d9e2" d="M261 32h115v106H261z"/>
-          <path fill="#fff2a9" d="M340 44h15v4h4v14h-4v4h-15v-4h-4V48h4z"/>
-          <path fill="#f8faf0" d="M269 53h10v-5h17v5h7v7h-34zM341 74h7v-4h15v4h8v6h-30z"/>
-          <path fill="#a2bca5" d="M261 109h9V99h11v-8h13v8h12v10h14v7h16v-8h13v-7h14v7h13v30H261z"/>
-          <path fill="#78a58e" d="M261 122h38v-6h29v6h48v16H261z"/>
-          <path fill="#fff2d4" d="M314 29h8v115h-8zM255 85h127v7H255z"/>
-          <path fill="#8b5557" d="M244 145h149v10H244z"/><path fill="#ffc496" d="M247 146h143v5H247z"/>
-          <path fill="#c18b81" d="M37 224h40v5H37zM563 222h48v5h-48z"/>
-          <path fill="#648777" d="M54 172h6v30h-6zM39 172h9v5h6v11h-8v-5h-7zM61 165h10v-6h7v14h-7v6H61zM35 187h12v4h7v7H42v-4h-7z"/>
-          <path fill="#b66771" d="M36 200h41v8h-5v15H41v-15h-5z"/><path fill="#f09e95" d="M40 203h33v4H40zM45 210h23v10H45z"/>
-          <path fill="#855d63" d="M585 156h5v60h-5zM568 215h39v6h-39zM565 113h44v7h5v18h5v12h-64v-12h5v-18h5z"/>
-          <path fill="#ffdb88" d="M568 117h38v7h5v17h5v5h-58v-5h5v-17h5z"/><path fill="#fff1b2" d="M576 120h6v23h-6z"/>
-          <path fill="#c78e82" d="M236 228h162v8h22v12h15v24h-16v11h-22v7H235v-7h-22v-11h-16v-24h17v-12h22z"/>
-          <path fill="#b76379" d="M236 224h162v8h22v12h15v24h-16v11h-22v7H235v-7h-22v-11h-16v-24h17v-12h22z"/>
-          <path fill="#f5adba" d="M239 229h156v8h22v12h13v14h-15v11h-22v7H239v-7h-22v-11h-15v-14h16v-12h21z"/>
-          <path fill="#ffe0c9" d="M238 257h8v-7h8v7h8v7h-8v7h-8v-7h-8zM373 257h8v-7h8v7h8v7h-8v7h-8v-7h-8z"/>
-        </svg>
-
-        <button class="item photo" type="button" data-item="photo" aria-haspopup="dialog">
-          <svg viewBox="0 0 88 70" aria-hidden="true" shape-rendering="crispEdges"><use href="#sprite-photo"/></svg><span>相框</span>
-        </button>
-        <button class="item calendar" type="button" data-item="calendar" aria-haspopup="dialog">
-          <svg viewBox="0 0 82 76" aria-hidden="true" shape-rendering="crispEdges"><use href="#sprite-calendar"/></svg><span>日历</span>
-        </button>
-        <button class="item record" type="button" data-item="record" aria-haspopup="dialog">
-          <svg viewBox="0 0 134 96" aria-hidden="true" shape-rendering="crispEdges"><use href="#sprite-record"/></svg><span>唱片机</span>
-        </button>
-        <button class="item desk" type="button" data-item="desk" aria-haspopup="dialog">
-          <svg viewBox="0 0 154 119" aria-hidden="true" shape-rendering="crispEdges"><use href="#sprite-desk"/></svg><span>书桌</span>
-        </button>
-        <button class="item heart" type="button" data-item="heart" aria-haspopup="dialog">
-          <svg viewBox="0 0 58 52" aria-hidden="true" shape-rendering="crispEdges"><use href="#sprite-heart"/></svg><span>爱心</span>
-        </button>
-      </div>
+    <div class="intro">
+      <p class="date" id="count">我们在一起的第 — 天</p>
+      <h1 id="title">我们的茉莉花海</h1>
+      <p class="welcome" id="welcome"></p>
+      <p class="anniversary" id="anniversary" hidden></p>
+    </div>
+    <section id="grove" class="grove" aria-label="茉莉花径">
+      <div id="buds"></div>
     </section>
-    <p class="hint" id="room-hint">点一点房间里的物件，打开我们的回忆。</p>
-    <noscript><p class="hint">请启用 JavaScript 来打开小屋里的回忆。</p></noscript>
+    <footer class="deck">
+      <p id="notice" class="notice" role="status"></p>
+      <p class="guide" id="guide">轻点发光的花苞，也可以指尖掠过花海，吹起一阵风。</p>
+      <div class="tray">
+        <div class="progress">
+          <span id="progress-text" aria-live="polite">已点亮 0 / 100 朵茉莉</span>
+          <progress id="progress" max="100" value="0" aria-label="茉莉收集进度"></progress>
+        </div>
+        <div class="actions">
+          <div class="paths">
+            <button class="pill step" id="prev" type="button" aria-label="上一片花径">‹</button>
+            <span id="path" aria-live="polite">花径 1 / 9</span>
+            <button class="pill step" id="next" type="button" aria-label="下一片花径">›</button>
+          </div>
+          <button class="pill" id="memory" type="button">随机回忆</button>
+          <button class="pill quiet" id="reset" type="button">重置花海</button>
+        </div>
+      </div>
+      <noscript><p>请启用 JavaScript，花海就会醒来。</p></noscript>
+    </footer>
   </main>
 
-  <audio id="background-music" preload="none" loop></audio>
-  <dialog id="memory" aria-labelledby="memory-title" aria-describedby="memory-body">
-    <div class="rain" aria-hidden="true"></div>
-    <div class="letter">
-      <h2 id="memory-title" tabindex="-1" autofocus></h2>
-      <p class="memory-days" id="memory-days" hidden></p>
-      <p class="memory-body" id="memory-body"></p>
-      <figure id="memory-photo" hidden>
-        <div class="photo-placeholder">▧ <span>合照占位</span></div>
-      </figure>
-      <div id="memory-music" hidden>
-        <button class="control" id="music-dialog" type="button" aria-pressed="false">♫ <span>音乐已关闭</span></button>
-        <p class="status" id="music-dialog-status" role="status"></p>
+  <audio id="audio" preload="none" loop></audio>
+  <dialog id="dialog" aria-labelledby="dialog-title" aria-describedby="dialog-body">
+    <article class="card">
+      <span class="ornament" aria-hidden="true">✿</span>
+      <h2 id="dialog-title" tabindex="-1" autofocus></h2>
+      <p id="dialog-body"></p>
+      <form id="wish-form" hidden>
+        <label for="wish" id="wish-label"></label>
+        <input id="wish" maxlength="120" autocomplete="off">
+        <button class="pill primary" id="plant" type="submit">种下一朵茉莉</button>
+        <p id="wish-result" role="status"></p>
+        <p id="saved-wish" hidden></p>
+      </form>
+      <div class="card-actions">
+        <button class="pill" id="close" type="button">关闭</button>
+        <button class="pill primary" id="confirm" type="button" hidden>确认重置</button>
       </div>
-      <button class="control close" id="close-memory" type="button">关闭</button>
-    </div>
+    </article>
   </dialog>
 </body>
 </html>

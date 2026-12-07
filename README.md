@@ -1,47 +1,41 @@
-# 像素风 100 天纪念日小屋
+# 我们的茉莉花海
 
-这是一个原生静态网页项目，用像素风小屋纪念相伴的第 100 天。无需安装依赖或启动服务，完成配置后双击 `index.html` 即可在浏览器打开。
+一个纯 HTML、CSS、JavaScript 与 Canvas 2D 制作的中文纪念小站。无需安装或外部图片、字体，双击 `index.html` 即可在浏览器打开。文案和颜色在 `config.js` 修改，音乐可选。
 
 ## 文件结构
 
-```text
-100days/
-├── index.html
-├── style.css
-├── script.js
-├── config.js
-├── README.md
-└── assets/
-    ├── README.md
-    ├── photo1.jpg（可选，自备）
-    ├── photo2.jpg（可选，自备）
-    └── music.mp3（可选，自备）
-```
+- `index.html` 页面结构
+- `style.css` 页面样式
+- `script.js` 交互与 Canvas 花海
+- `config.js` 日期、文案、颜色与音乐配置
+- `README.md` 使用和发布说明
+- `assets/README.md` 可选音乐说明
+- `assets/music.mp3` 可选背景音乐，需自行添加
 
-## 个性化设置
+## 个性化配置
 
-在 `config.js` 修改文字、日期和素材路径。`startDate` 使用 `YYYY-MM-DD` 格式，按访客设备的本地自然日计算，开始日当天显示第 1 天，开始日期在未来时显示 0 天。
+在 `config.js` 中编辑以下项目。
 
-- `title` 设置页面标题，`brand` 设置左上角短标题，`roomHint` 设置房间下方提示。
-- `dayText` 设置天数文案，保留 `{days}` 作为天数占位符。
-- `anniversaryText` 设置第 100 天起显示的祝福。
-- `items` 配置 `photo`、`calendar`、`record`、`desk`、`heart` 五个物件。每项可设置 `label`、`title`、`body`、`image`、`imageAlt`。
-- `image` 默认留空。相框的 `showPlaceholder` 默认开启，因此没有照片也会显示占位框。可填写 `assets/photo1.jpg` 等相对路径，大小写须与文件名一致。
-- `easterEgg.title` 和 `easterEgg.body` 设置彩蛋内容。连续打开爱心 5 次可触发彩蛋。关闭普通弹窗后计数继续，点击其他物件会重置计数。
-- `musicPath` 默认是 `assets/music.mp3`。替换文件时保持文件名和格式一致，或同时修改配置路径。
+- `startDate` 使用 `YYYY-MM-DD`。按访客设备的本地日期计算，开始当天为第 1 天。
+- `pageTitle` 页面标题，`welcomeText` 欢迎文字，`day100Message` 第 100 天起显示的祝福。
+- `reasons` 放入想说的理由，不足 100 条时会自动循环使用。
+- `memories` 是回忆列表，每条包含 `title` 和 `text`。
+- `finalConfession` 最后的告白，`wishPlaceholder` 愿望输入提示，`wishSavedText` 保存后的提示，`hiddenMessage` 隐藏彩蛋文字。
+- `musicPath` 音乐相对路径，默认可指向 `assets/music.mp3`。
+- `colors.day` 与 `colors.night` 分别设置昼间和夜间主题颜色。
 
-素材缺失时页面仍可显示占位内容。音乐需在点击后才尝试播放，浏览器可能限制自动播放。播放失败时页面会给出友好提示。
+音乐只在访客点击播放后尝试播放。文件缺失时页面会友好提示。将音乐文件放入 `assets` 并确认路径和文件名大小写与配置一致。
+
+## 花径与进度
+
+花海由九片花径组成。点亮 99 朵花后，终极第 100 朵解锁。左上角昼夜图标在短时间内连续点击五次可触发小彩蛋。浏览器会在本地保存进度和愿望。重置进度前会请求确认，并保留已保存的愿望。
 
 ## 发布到 GitHub Pages
 
-1. 在 GitHub 网页创建一个仓库。可在创建时初始化 README，让仓库先有一个默认分支。以下步骤使用 `main` 分支。
-2. 在仓库 `main` 分支选择 `Add file` → `Upload files`，上传根目录的五个文件和整个 `assets/` 文件夹，再点击 `Commit changes`。
-3. 打开 `Settings` → `Pages`，在 `Build and deployment` 的 `Source` 选择 `Deploy from a branch`。
-4. 在分支选项中选择 `main` 和 `/(root)`，然后点击 `Save`。
-5. 等待部署完成后，从 Pages 设置页打开网站链接。
+在 GitHub 仓库的 `main` 分支选择 **Add file → Upload files**，上传根目录五个文件和 `assets/` 文件夹，并提交。更新已有站点时，沿用原仓库、分支和目录路径，即可保留站点网址。
 
-[GitHub 官方发布源设置说明](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+首次启用 Pages 时，选择 **Settings → Pages → Deploy from a branch → main → /(root) → Save**。[GitHub Pages 发布源配置指南](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
-## 隐私
+## 隐私与版权
 
-公开仓库和网站中不要放个人隐私或私密照片。敏感内容可以只在本地使用，不要上传到公开仓库。
+公开仓库和网站请勿上传真实姓名、电话、住址或私密照片。愿望仅保存在访客当前浏览器。音乐、图片和其他素材请使用自己拥有或获准使用的作品。
